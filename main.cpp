@@ -93,59 +93,82 @@ char masterLevel[TOTAL_LEVEL][MAX_BARIS][MAX_KOLOM + 1] = {
 char papan[MAX_BARIS][MAX_KOLOM];
 char petaTarget[MAX_BARIS][MAX_KOLOM];
 int posPemainX, posPemainY;
+
 // ==========================================
-// FUNGSI-FUNGSI PERMAINAN
+// FUNGSI 2: MENAMPILKAN PAPAN (NCURSES)
 // ==========================================
-
-// Memuat data dari masterLevel ke papan permainan aktif
-void muatLevel(int level) {
-    for (int y = 0; y < MAX_BARIS; y++) {
-        for (int x = 0; x < MAX_KOLOM; x++) {
-            char karakter = masterLevel[level][y][x];
-            
-            // Simpan lokasi target secara terpisah agar tidak hilang saat terinjak
-            if (karakter == '.' || karakter == '*' || karakter == '+') {
-                petaTarget[y][x] = '.';
-            } else {
-                petaTarget[y][x] = ' ';
-            }
-
-            // Simpan posisi awal pemain
-            if (karakter == '@' || karakter == '+') {
-                posPemainX = x;
-                posPemainY = y;
-            }
-
-            papan[y][x] = karakter;
-        }
-    }
-}
-
-// Menampilkan papan dan UI ke layar terminal
-void gambarPapan(int level, int langkah) {
+void gambarPapan(int level, int langkah, string namaPemain) {
     clear();
-    printw("=== SOKOBAN CLI (LEVEL %d / %d) ===\n", level + 1, TOTAL_LEVEL);
-    printw("Langkah: %d\n\n", langkah);
+    mvprintw(1, 2, "=== SOKOBAN PUZZLE - ILKOM UNILA ===");
+    mvprintw(2, 2, "Pemain: %s | Level: %d / %d | Langkah: %d", namaPemain.c_str(), level + 1, TOTAL_LEVEL, langkah);
+    mvprintw(3, 2, "Kontrol: Panah / WASD = Gerak | R = Reset Level | Q = Keluar");
 
-    for (int y = 0; y < MAX_BARIS; y++) {
-        for (int x = 0; x < MAX_KOLOM; x++) {
-            printw("%c ", papan[y][x]);
+    for (int i = 0; i < MAX_BARIS; i++) {
+        for (int j = 0; j < MAX_KOLOM; j++) {
+            // Cetak karakter dengan spasi horizontal agar terlihat proporsional
+            mvaddch(5 + i, 4 + (j * 2), papan[i][j]);
         }
-        printw("\n");
     }
 
-    printw("\nKontrol:\n");
-    printw("[W/A/S/D] atau [Panah] : Bergerak\n");
-    printw("[R] : Ulangi Level  |  [Q] : Keluar\n");
+    mvprintw(16, 2, "Legenda: [@] Pemain  [$] Kotak  [.] Target  [*] Kotak Masuk Target");
     refresh();
 }
 
-// Mengecek apakah semua target sudah terisi kotak
+// ==========================================
+// FUNGSI 3: LOGIKA PERGERAKAN PEMAIN
+// ==========================================
+bool gerakPemain(int dx, int dy) {
+    int targetX = posPemainX + dx;
+    int targetY = posPemainY + dy;
+    char selTujuan = papan[targetY][targetX];
+
+    // 1. Jika menabrak dinding, tidak bisa bergerak
+    if (selTujuan == '#') {
+        return false;
+    }
+
+    // 2. Jika mendorong kotak ('$' atau '*')
+    if (selTujuan == '$' || selTujuan == '*') {
+        int diBalikKotakX = targetX + dx;
+        int diBalikKotakY = targetY + dy;
+        char selDiBalik = papan[diBalikKotakY][diBalikKotakX];
+
+        // Kotak hanya bisa didorong jika di baliknya kosong atau titik target
+        if (selDiBalik == ' ' || selDiBalik == '.') {
+            // Update posisi kotak yang baru
+            if (petaTarget[diBalikKotakY][diBalikKotakX] == '.') {
+                papan[diBalikKotakY][diBalikKotakX] = '*';
+            } else {
+                papan[diBalikKotakY][diBalikKotakX] = '$';
+            }
+        } else {
+            return false; // Kotak tertahan dinding atau kotak lain
+        }
+    }
+
+    // 3. Kembalikan ubin lama yang ditinggalkan pemain (' ' atau '.')
+    papan[posPemainY][posPemainX] = petaTarget[posPemainY][posPemainX];
+
+    // 4. Pindahkan pemain ke posisi baru
+    posPemainX = targetX;
+    posPemainY = targetY;
+    if (petaTarget[posPemainY][posPemainX] == '.') {
+        papan[posPemainY][posPemainX] = '+';
+    } else {
+        papan[posPemainY][posPemainX] = '@';
+    }
+
+    return true;
+}
+
+// ==========================================
+// FUNGSI 4: CEK KONDISI MENANG LEVEL
+// ==========================================
 bool cekMenang() {
-    for (int y = 0; y < MAX_BARIS; y++) {
-        for (int x = 0; x < MAX_KOLOM; x++) {
-            // Jika masih ada titik target yang belum menjadi '*'
-            if (petaTarget[y][x] == '.' && papan[y][x] != '*') {
+    for (int i = 0; i < MAX_BARIS; i++) {
+        for (int j = 0; j < MAX_KOLOM; j++) {
+            // Jika masih ada kotak '$' yang belum berada di target '*', belum menang
+            if (papan[i][j] == '$') {
                 return false;
             }
         }
@@ -153,128 +176,126 @@ bool cekMenang() {
     return true;
 }
 
-// Memproses pergerakan pemain dan dorongan kotak
-void gerakPemain(int dx, int dy, int &langkah) {
-    int targetX = posPemainX + dx;
-    int targetY = posPemainY + dy;
-    char selTujuan = papan[targetY][targetX];
+// ==========================================
+// FUNGSI 5: SIMPAN SKOR KE FILE TEXT (Pertemuan 9)
+// ==========================================
+void simpanSkor(string nama, int totalLangkah) {
+    ofstream fileSkor;
+    // Menggunakan ios::app agar data lama tidak tertimpa
+    fileSkor.open("highscore.txt", ios::app);
+    if (!fileSkor.fail()) {
+        fileSkor << nama << " " << totalLangkah << endl;
+        fileSkor.close();
+    }
+}
 
-    // 1. Jika menabrak dinding, batalkan gerakan
-    if (selTujuan == '#') {
+// ==========================================
+// FUNGSI 6: LEADERBOARD (SORTING & SEARCHING - Pertemuan 7)
+// ==========================================
+void tampilkanLeaderboard() {
+    ifstream fileSkor;
+    fileSkor.open("highscore.txt");
+
+    string daftarNama[100];
+    int daftarLangkah[100];
+    int jumlahData = 0;
+
+    if (!fileSkor.fail()) {
+        while (fileSkor >> daftarNama[jumlahData] >> daftarLangkah[jumlahData]) {
+            jumlahData++;
+            if (jumlahData >= 100) break;
+        }
+        fileSkor.close();
+    }
+
+    if (jumlahData == 0) {
+        cout << "\nBelum ada data skor yang tersimpan." << endl;
         return;
     }
 
-    // 2. Jika di depan pemain ada kotak ('$' atau '*')
-    if (selTujuan == '$' || selTujuan == '*') {
-        int kotakNextX = targetX + dx;
-        int kotakNextY = targetY + dy;
-        char selSetelahKotak = papan[kotakNextY][kotakNextX];
+    // BUBBLE SORT (Ascending: Langkah paling sedikit di peringkat 1)
+    for (int i = 0; i < jumlahData - 1; i++) {
+        for (int j = 0; j < jumlahData - i - 1; j++) {
+            if (daftarLangkah[j] > daftarLangkah[j + 1]) {
+                // Tukar langkah
+                int tempLangkah = daftarLangkah[j];
+                daftarLangkah[j] = daftarLangkah[j + 1];
+                daftarLangkah[j + 1] = tempLangkah;
 
-        // Kotak hanya bisa didorong jika di depannya lantai kosong atau target
-        if (selSetelahKotak == ' ' || selSetelahKotak == '.') {
-            // Pindahkan kotak ke posisi baru
-            papan[kotakNextY][kotakNextX] = (petaTarget[kotakNextY][kotakNextX] == '.') ? '*' : '$';
-        } else {
-            return; // Kotak terhalang dinding atau kotak lain
+                // Tukar nama agar tetap sinkron
+                string tempNama = daftarNama[j];
+                daftarNama[j] = daftarNama[j + 1];
+                daftarNama[j + 1] = tempNama;
+            }
         }
     }
 
-    // 3. Kembalikan ubin lama yang ditinggalkan pemain (lantai kosong atau target)
-    papan[posPemainY][posPemainX] = (petaTarget[posPemainY][posPemainX] == '.') ? '.' : ' ';
-
-    // 4. Pindahkan pemain ke posisi baru
-    posPemainX = targetX;
-    posPemainY = targetY;
-    papan[posPemainY][posPemainX] = (petaTarget[posPemainY][posPemainX] == '.') ? '+' : '@';
-    
-    langkah++;
-}
-
-// Menyimpan skor/progres ke file eksternal (memanfaatkan <fstream>)
-void simpanProgres(int levelSelesai, int totalLangkah) {
-    ofstream fileSimpan("skor_sokoban.txt", ios::app);
-    if (fileSimpan.is_open()) {
-        fileSimpan << "Level " << levelSelesai + 1 << " selesai dalam " << totalLangkah << " langkah.\n";
-        fileSimpan.close();
+    cout << "\n==========================================" << endl;
+    cout << "       LEADERBOARD SOKOBAN (TOP SKOR)     " << endl;
+    cout << "==========================================" << endl;
+    for (int i = 0; i < jumlahData; i++) {
+        cout << i + 1 << ". " << daftarNama[i] << "\t- " << daftarLangkah[i] << " langkah" << endl;
     }
-}
 
-// ==========================================
-// FUNGSI UTAMA
-// ==========================================
-int main() {
-    // Inisialisasi ncurses
-    initscr();
-    cbreak();
-    noecho();
-    keypad(stdscr, TRUE); // Mengaktifkan tombol panah
-    curs_set(0);          // Menyembunyikan kursor
+    // SEQUENTIAL SEARCH (Mencari peringkat pemain tertentu)
+    char cari;
+    cout << "\nIngin mencari peringkat pemain tertentu? (y/n): ";
+    cin >> cari;
+    if (cari == 'y' || cari == 'Y') {
+        string targetNama;
+        cout << "Masukkan nama pemain (1 kata): ";
+        cin >> targetNama;
 
-    int levelSekarang = 0;
-    int langkah = 0;
-    bool keluar = false;
-
-    muatLevel(levelSekarang);
-
-    while (!keluar && levelSekarang < TOTAL_LEVEL) {
-        gambarPapan(levelSekarang, langkah);
-
-        // Cek kondisi menang pada level saat ini
-        if (cekMenang()) {
-            simpanProgres(levelSekarang, langkah);
-            printw("\nSELAMAT! Level %d selesai dalam %d langkah!", levelSekarang + 1, langkah);
-            printw("\nTekan tombol apa saja untuk lanjut...");
-            refresh();
-            getch();
-
-            levelSekarang++;
-            if (levelSekarang < TOTAL_LEVEL) {
-                langkah = 0;
-                muatLevel(levelSekarang);
-                continue;
-            } else {
+        bool ditemukan = false;
+        for (int i = 0; i < jumlahData; i++) {
+            if (daftarNama[i] == targetNama) {
+                cout << "Pemain '" << daftarNama[i] << "' berada di peringkat ke-" << i + 1
+                     << " dengan " << daftarLangkah[i] << " langkah!" << endl;
+                ditemukan = true;
                 break;
             }
         }
-
-        // Baca input pengguna
-        int input = getch();
-        switch (input) {
-            case 'w': case 'W': case KEY_UP:
-                gerakPemain(0, -1, langkah);
-                break;
-            case 's': case 'S': case KEY_DOWN:
-                gerakPemain(0, 1, langkah);
-                break;
-            case 'a': case 'A': case KEY_LEFT:
-                gerakPemain(-1, 0, langkah);
-                break;
-            case 'd': case 'D': case KEY_RIGHT:
-                gerakPemain(1, 0, langkah);
-                break;
-            case 'r': case 'R':
-                langkah = 0;
-                muatLevel(levelSekarang);
-                break;
-            case 'q': case 'Q':
-                keluar = true;
-                break;
+        if (!ditemukan) {
+            cout << "Nama pemain tidak ditemukan di papan skor." << endl;
         }
     }
-
-    // Tampilan akhir jika menamatkan semua level
-    if (!keluar && levelSekarang == TOTAL_LEVEL) {
-        clear();
-        printw("========================================\n");
-        printw("  LUAR BIASA! SEMUA LEVEL TELAH TAMAT!  \n");
-        printw("========================================\n");
-        printw("Catatan skor tersimpan di 'skor_sokoban.txt'.\n");
-        printw("Tekan tombol apa saja untuk keluar...");
-        refresh();
-        getch();
-    }
-
-    // Tutup mode ncurses
-    endwin();
-    return 0;
 }
+
+// ==========================================
+// FUNGSI UTAMA (MAIN)
+// ==========================================
+int main() {
+    string namaPemain;
+    int pilihanMenu;
+
+    do {
+        cout << "\n======================================" << endl;
+        cout << "      GAME SOKOBAN PUZZLE (C++)       " << endl;
+        cout << "======================================" << endl;
+        cout << "1. Mulai Bermain (5 Level)" << endl;
+        cout << "2. Lihat Leaderboard & Cari Skor" << endl;
+        cout << "3. Keluar" << endl;
+        cout << "Pilih menu (1-3): ";
+        cin >> pilihanMenu;
+
+        if (pilihanMenu == 1) {
+            cout << "Masukkan Nama Pemain (tanpa spasi): ";
+            cin >> namaPemain;
+
+            // Inisialisasi mode ncurses
+            initscr();
+            noecho();
+            curs_set(0);
+            keypad(stdscr, TRUE);
+
+            int levelSekarang = 0;
+            int totalLangkahSemuaLevel = 0;
+            bool keluarGame = false;
+
+            while (levelSekarang < TOTAL_LEVEL && !keluarGame) {
+                muatLevel(levelSekarang);
+                int langkahLevel = 0;
+                bool levelSelesai = false;
+
+                while (!levelSelesai && !keluarGame) {
+                    gambarPapan(levelSekarang, langkahLevel, namaPemain);
