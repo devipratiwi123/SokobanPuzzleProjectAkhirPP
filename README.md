@@ -93,6 +93,9 @@ Selesaikan seluruh lima level dengan mendorong setiap kotak ke titik tujuan yang
 ## 👥 Tim Pengembang
 
 **Universitas Lampung**
-* Muhammad Abizar Saputra (`2617051043`)
-* Devi Pratiwi (`2617051016`)
-* Dechasshyfa Adhrisma (`2617051029`)
+
+| Nama                     | NPM        |
+| -----------------------  | ---------- |
+| Muhammad Abizar Saputra  | 2617051043 |
+| Devi Pratiwi             | 2617051016 |
+| Dechasshyfa Adhrisma     | 2617051029 |
