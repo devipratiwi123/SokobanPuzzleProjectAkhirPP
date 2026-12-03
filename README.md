@@ -12,14 +12,15 @@ Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. 
 
 ---
 
-## 🚀 Fitur Permainan
+## 🧠 Konsep Pemrograman yang Digunakan
 
-* **Beragam Tingkat Kesulitan:** Tersedia beberapa pilihan level dengan tata letak rintangan yang semakin menantang.
-* **Sistem Dorong Kotak & Validasi:** Pemain hanya dapat mendorong satu kotak pada satu waktu dan tidak bisa menariknya kembali.
-* **Penghitung Langkah & Reset Cepat:** Mencatat efisiensi gerakan pemain serta tombol pintas untuk mengulang level jika kotak terjebak di sudut.
-* **Penyimpanan Skor Terbaik:** Otomatis mencatat rekor jumlah langkah paling sedikit ke dalam file eksternal.
-* **Efek Suara & Musik Latar:** Dukungan audio berformat `.wav` untuk menambah suasana bermain.
-
+1. **Array 2 Dimensi (Grid):** Digunakan untuk menyimpan dan mengelola peta permainan, posisi pemain, dinding, kotak, dan titik tujuan.
+2. **Fungsi:** Program dibagi menjadi beberapa fungsi seperti muatLevel(), gambarPapan(), gerakPemain(), cekMenang(), dan lakukanUndo() agar alur program lebih terstruktur.
+3. **Struct:** Struktur StatusLangkah digunakan untuk menyimpan kondisi papan, posisi pemain, dan jumlah langkah sebagai data riwayat untuk fitur Undo.
+4. **File Handling:** Digunakan untuk menyimpan hasil permainan ke dalam file highscore.txt.
+5. **Library NCurses:** Digunakan untuk menampilkan papan permainan berwarna, membaca input keyboard, dan memperbarui tampilan terminal secara interaktif.
+6. **Pengelolaan Waktu:** Library ctime digunakan untuk menghitung durasi permainan.
+   
 ---
 
 ## ⚙️ Prasyarat & Cara Kompilasi
