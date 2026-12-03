@@ -58,7 +58,7 @@ Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. 
 - Compiler: **g++**
 - Penyimpanan Skor: **File teks (highscore.txt)**
 
-### Langkah Menjalankan
+### 🛠 Langkah Menjalankan
 
 **Buka terminal** dan arahkan ke folder utama proyek ini, lalu jalankan:
    
