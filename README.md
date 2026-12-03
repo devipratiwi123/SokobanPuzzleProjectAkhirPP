@@ -60,15 +60,17 @@ Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. 
 
 ### Langkah Menjalankan
 
-1. **Buka terminal** dan arahkan ke folder utama proyek ini.
-2. **Kompilasi kode sumber** dengan menjalankan perintah berikut:
-   ```bash
-   g++ main.cpp game.cpp map.cpp player.cpp -lncurses -lwinmm -o sokoban
-   ```
-3. **Jalankan game** yang sudah dikompilasi:
-   ```bash
-   ./sokoban
-   ```
+**Buka terminal** dan arahkan ke folder utama proyek ini, lalu jalankan:
+   
+```bash
+g++ main.cpp -o sokoban -lncurses && ./sokoban
+```
+
+**Jalankan game** yang sudah dikompilasi:
+
+```bash
+./sokoban
+```
 
 ---
 
