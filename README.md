@@ -50,12 +50,13 @@ Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. 
 
 ---
 
-## ⚙️ Prasyarat & Cara Kompilasi
+## ⚙️ Prasyarat & Kompilasi
 
 ### Kebutuhan Sistem
-* Sistem Operasi **Windows** (mendukung Windows API untuk audio)
-* Compiler **MinGW (g++)**
-* Library **Ncurses** yang sudah terpasang di lingkungan MSYS2 / MinGW
+- Bahasa Pemrograman: **C++**
+- Library: **NCurses**
+- Compiler: **g++**
+- Penyimpanan Skor: **File teks (highscore.txt)**
 
 ### Langkah Menjalankan
 
