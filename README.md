@@ -1,6 +1,6 @@
 # 📦 Sokoban Puzzle (C++ Terminal Game)
 
-Proyek game teka-teki klasik berbasis konsol (*Text-based User Interface*) yang dibangun menggunakan bahasa **C++** dan library **Ncurses**.
+> *Game teka-teki klasik *Sokoban* berbasis terminal yang dibuat menggunakan bahasa pemrograman *C++* dan library *NCurses*. Pemain bertugas mendorong kotak menuju > seluruh titik tujuan di dalam gudang. Setiap level memiliki susunan rintangan yang berbeda dan tingkat tantangan yang semakin meningkat.*
 
 ---
 
