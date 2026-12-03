@@ -23,6 +23,21 @@ Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. 
    
 ---
 
+## 🚀 Fitur Permainan
+
+- **5 Level Permainan:** Tersedia lima level dengan tata letak dan tantangan yang berbeda.
+- **Kontrol Interaktif:** Pemain dapat bergerak menggunakan tombol panah atau tombol WASD.
+- **Sistem Dorong Kotak:** Kotak hanya dapat didorong satu per satu dan tidak dapat ditarik.
+- **Validasi Gerakan:** Pemain dan kotak tidak dapat melewati dinding atau menumpuk dengan kotak lain.
+- **Undo:** Mengembalikan permainan ke kondisi sebelum gerakan terakhir.
+- **Reset Level:** Mengulang level yang sedang dimainkan dari kondisi awal.
+- **Penghitung Langkah:** Menampilkan jumlah langkah pada level aktif dan total langkah permainan.
+- **Penghitung Waktu:** Menampilkan durasi permainan dalam detik.
+- **Peringatan Kotak Terjebak:** Memberikan peringatan ketika kotak terdeteksi terjebak di sudut.
+- **Penyimpanan Skor:** Menyimpan nama pemain, total langkah, dan waktu penyelesaian ke file highscore.txt.
+
+---
+
 ## ⚙️ Prasyarat & Cara Kompilasi
 
 ### Kebutuhan Sistem
