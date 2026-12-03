@@ -6,12 +6,9 @@
 
 ## 🎯 Latar Belakang
 
-Game ini dibuat sebagai pemenuhan **Tugas Akhir / Final Project** mata kuliah Pemrograman Dasar. Pemilihan konsep *Sokoban* (mendorong kotak ke titik tujuan di dalam gudang) bertujuan untuk menerapkan beberapa konsep pemrograman inti:
+Proyek ini dibuat sebagai pemenuhan Tugas Akhir (Final Project) mata kuliah Pemrograman Dasar. Konsep Sokoban dipilih karena dapat digunakan untuk menerapkan berbagai materi dasar pemrograman C++, seperti pengelolaan array dua dimensi, penggunaan fungsi, struktur data, pengolahan file, serta interaksi pengguna melalui terminal.
 
-1. **Pemrograman Berorientasi Objek (OOP):** Pemisahan logika peta, karakter, dan alur permainan ke dalam *class* yang terstruktur.
-2. **Manipulasi Array 2D / Grid:** Mengelola posisi dinding, pemain, kotak, dan target dalam koordinat matriks.
-3. **Manajemen File Eksternal:** Membaca susunan peta dari file teks dan menyimpan rekor penyelesaian tercepat.
-4. **Antarmuka Terminal Interaktif:** Pemanfaatan *Ncurses* untuk merender tampilan permainan secara *real-time* tanpa berkedip (*flicker-free*).
+Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. Kotak hanya dapat didorong dan tidak dapat ditarik kembali, sehingga setiap langkah perlu dipertimbangkan agar kotak tidak terjebak di posisi yang membuat level sulit atau tidak dapat diselesaikan.
 
 ---
 
