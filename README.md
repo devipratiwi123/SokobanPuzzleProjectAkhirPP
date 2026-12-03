@@ -117,3 +117,15 @@ Dibuat oleh kami dengan sepenuh ❤ **C++**
 ---
 
 ## 🎮 Footage Game
+
+
+<h2>🎮 Gameplay Preview</h2>
+
+<p align="center">
+  <img
+    width="800"
+    alt="Sokoban Puzzle Gameplay"
+    src="assets/sokoban-demo.gif"
+  />
+</p>
+
