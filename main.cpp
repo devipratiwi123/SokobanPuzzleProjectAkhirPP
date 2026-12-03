@@ -194,3 +194,80 @@ struct StatusLangkah {
     char papanSimpan[MAX_BARIS][MAX_KOLOM];
     int x, y, langkah;
 } riwayatUndo[MAX_UNDO];
+
+int main() {
+    string nama;
+    cout << "Masukkan nama pemain: ";
+    getline(cin, nama);
+    if (nama.empty()) nama = "Pemain";
+
+    initscr();
+    cbreak();
+    noecho();
+    keypad(stdscr, TRUE);
+    curs_set(0);
+    aturWarna();
+
+    int levelSekarang = 0;
+    int totalLangkah = 0;
+    time_t waktuMulai = time(0);
+    bool keluar = false;
+
+    while (levelSekarang < TOTAL_LEVEL && !keluar) {
+        muatLevel(levelSekarang);
+        int langkahLevel = 0;
+
+        while (true) {
+            int detik = difftime(time(0), waktuMulai);
+            gambarPapan(levelSekarang, langkahLevel, totalLangkah, detik, nama);
+
+            if (cekMenang()) {
+                totalLangkah += langkahLevel;
+                if (has_colors()) attron(COLOR_PAIR(PAIR_SUKSES) | A_BOLD);
+                mvprintw(19, 2, "Level %d Selesai! Tekan tombol apa saja untuk lanjut...", levelSekarang + 1);
+                if (has_colors()) attroff(COLOR_PAIR(PAIR_SUKSES) | A_BOLD);
+                refresh();
+                getch();
+                levelSekarang++;
+                break;
+            }
+
+            int ch = getch();
+            bool bergerak = false;
+
+            if (ch == KEY_UP || ch == 'w' || ch == 'W') bergerak = gerakPemain(0, -1, langkahLevel);
+            else if (ch == KEY_DOWN || ch == 's' || ch == 'S') bergerak = gerakPemain(0, 1, langkahLevel);
+            else if (ch == KEY_LEFT || ch == 'a' || ch == 'A') bergerak = gerakPemain(-1, 0, langkahLevel);
+            else if (ch == KEY_RIGHT || ch == 'd' || ch == 'D') bergerak = gerakPemain(1, 0, langkahLevel);
+            else if (ch == 'z' || ch == 'Z') lakukanUndo(langkahLevel);
+            else if (ch == 'r' || ch == 'R') {
+                muatLevel(levelSekarang);
+                langkahLevel = 0;
+            }
+            else if (ch == 'q' || ch == 'Q') {
+                keluar = true;
+                break;
+            }
+
+            if (bergerak) langkahLevel++;
+        }
+    }
+
+    int totalDetik = difftime(time(0), waktuMulai);
+    endwin();
+
+    if (!keluar) {
+        cout << "\nSelamat " << nama << "! Semua level selesai!\n";
+        cout << "Total Langkah: " << totalLangkah << " | Total Waktu: " << totalDetik << " detik\n";
+
+        ofstream fileSkor("highscore.txt", ios::app);
+        if (fileSkor.is_open()) {
+            fileSkor << nama << " - Langkah: " << totalLangkah << " - Waktu: " << totalDetik << "s\n";
+            fileSkor.close();
+        }
+    } else {
+        cout << "\nPermainan dihentikan.\n";
+    }
+
+    return 0;
+}
