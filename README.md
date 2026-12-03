@@ -124,7 +124,8 @@ Dibuat oleh kami dengan sepenuh ❤ **C++**
   <img
     width="800"
     alt="Sokoban Puzzle Gameplay"
-    src="assets/sokoban-demo.gif"
+    src="sokoban-demo.gif"
   />
 </p>
+
 
