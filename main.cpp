@@ -76,6 +76,11 @@ char masterLevel[TOTAL_LEVEL][MAX_BARIS][MAX_KOLOM + 1] = {
 char papan[MAX_BARIS][MAX_KOLOM], petaTarget[MAX_BARIS][MAX_KOLOM];
 int posPemainX, posPemainY, jumlahUndo = 0;
 
+struct StatusLangkah {
+    char papanSimpan[MAX_BARIS][MAX_KOLOM];
+    int x, y, langkah;
+} riwayatUndo[MAX_UNDO];
+
 void aturWarna() {
     if (!has_colors()) return;
     start_color();
@@ -189,11 +194,6 @@ bool cekMenang() {
             if (papan[i][j] == '$') return false;
     return true;
 }
-
-struct StatusLangkah {
-    char papanSimpan[MAX_BARIS][MAX_KOLOM];
-    int x, y, langkah;
-} riwayatUndo[MAX_UNDO];
 
 int main() {
     string nama;
