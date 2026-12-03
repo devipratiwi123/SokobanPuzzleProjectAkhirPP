@@ -4,6 +4,18 @@
 
 ---
 
+## 📋 Daftar Isi
+1. [Latar Belakang](#-latar-belakang)
+2. [Konsep Pemrograman yang Digunakan](#-konsep-pemrograman-yang-digunakan)
+3. [Fitur Permainan](#-fitur-permainan)
+4. [Kontrol Keyboard](#-kontrol-keyboard)
+5. [Prasyarat & Kompilasi](#-prasyarat--kompilasi)
+6. [Struktur File](#-struktur-file)
+7. [Tujuan Permainan](#-tujuan-permainan)
+8. [Tim Pengembang](#-tim-pengembang)
+
+---
+
 ## 🎯 Latar Belakang
 
 Proyek ini dibuat sebagai pemenuhan Tugas Akhir (Final Project) mata kuliah Pemrograman Dasar. Konsep Sokoban dipilih karena dapat digunakan untuk menerapkan berbagai materi dasar pemrograman C++, seperti pengelolaan array dua dimensi, penggunaan fungsi, struktur data, pengolahan file, serta interaksi pengguna melalui terminal.
