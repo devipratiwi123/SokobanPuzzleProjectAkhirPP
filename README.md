@@ -40,13 +40,13 @@ Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. 
 
 ## ⌨️ Kontrol Keyboard
 
-| Tombol | Fungsi |
-|---|---|
-| ↑ ↓ ← → | Menggerakkan pemain |
-| W A S D | Alternatif menggerakkan pemain |
-| Z | Undo / membatalkan gerakan terakhir |
-| R | Reset level |
-| Q | Keluar dari permainan |
+| Tombol  | Fungsi                              |
+|-------- |-------------------------------------|
+| ↑ ↓ ← → | Menggerakkan pemain                 |
+| W A S D | Alternatif menggerakkan pemain      |
+| Z       | Undo / membatalkan gerakan terakhir |
+| R       | Reset level                         |
+| Q       | Keluar dari permainan               |
 
 ---
 
