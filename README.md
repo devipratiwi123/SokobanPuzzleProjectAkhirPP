@@ -84,6 +84,12 @@ SokobanPuzzleProject/
 
 ---
 
+## 🏁 Tujuan Permainan
+
+Selesaikan seluruh lima level dengan mendorong setiap kotak ke titik tujuan yang tersedia. Permainan dinyatakan selesai ketika semua kotak telah menempati titik tujuan.
+
+---
+
 ## 👥 Tim Pengembang
 
 **Universitas Lampung**
