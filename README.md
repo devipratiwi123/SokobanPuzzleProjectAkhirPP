@@ -52,7 +52,7 @@ Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. 
 
 ## ⚙️ Prasyarat & Kompilasi
 
-### Kebutuhan Sistem
+### 🛠 Kebutuhan Sistem
 - Bahasa Pemrograman: **C++**
 - Library: **NCurses**
 - Compiler: **g++**
@@ -74,12 +74,13 @@ g++ main.cpp -o sokoban -lncurses && ./sokoban
 
 ---
 
-## 🎮 Panduan Kontrol Singkat
+## 📁 Struktur File
 
-* **W / A / S / D** atau **Tombol Panah**: Menggerakkan karakter
-* **R**: Mengulang (*restart*) level saat ini
-* **Q**: Keluar dari permainan
-* **Enter**: Memilih opsi pada menu
+text
+SokobanPuzzleProject/
+├── main.cpp       # Source code utama permainan
+├── README.md      # Dokumentasi proyek
+└── highscore.txt  # File hasil permainan
 
 ---
 
