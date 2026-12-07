@@ -75,7 +75,7 @@ Melalui permainan ini, pemain dilatih untuk menyusun strategi sebelum bergerak. 
 **Buka terminal** dan arahkan ke folder utama proyek ini, lalu jalankan:
    
 ```bash
-g++ main.cpp -o sokoban -lncurses && ./sokoban
+g++ "main new.cpp" -o sokoban -lncurses && ./sokoban
 ```
 
 **Jalankan game** yang sudah dikompilasi:
